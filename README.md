@@ -19,7 +19,7 @@ To parse a resume and extract data, use the parse function:
 from resume_parser import ResumeParser
 
 api_key = "your_openai_api_key"
-model = "gpt-4"
+model = "gpt-5-nano"  # Default model, can be customized
 
 parser = ResumeParser(api_key=api_key, model=model)
 resume_data = parser.parse("path/to/resume.pdf")

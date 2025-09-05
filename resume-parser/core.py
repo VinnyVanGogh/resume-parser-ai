@@ -4,7 +4,7 @@ import re
 import docx
 import pdfplumber
 from typing import Dict
-from .openai_api import OpenAIAPI
+from openai_api import OpenAIAPI
 
 
 class ResumeParser:
