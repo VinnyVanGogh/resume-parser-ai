@@ -1,11 +1,11 @@
 # resume_parser/openai_api.py
 
-import openai
+from openai import OpenAI
 
 
 class OpenAIAPI:
-    def __init__(self, api_key: str, model: str):
-        openai.api_key = api_key
+    def __init__(self, api_key: str, model: str = "gpt-5-nano"):
+        self.client = OpenAI(api_key=api_key)
         self.model = model
 
     def format_text_to_json(self, text: str, json_structure: dict) -> dict:
@@ -13,7 +13,7 @@ class OpenAIAPI:
         prompt = f"Extract the following information from the text and format it into the specified JSON" \
                  f" structure:\n\nText: {text}\n\nExpected JSON Structure: {json_structure}"
 
-        response = openai.ChatCompletion.create(
+        response = self.client.chat.completions.create(
             model=self.model,
             messages=[
                 {"role": "system", "content": system_message},
@@ -24,4 +24,4 @@ class OpenAIAPI:
             max_tokens=1500
         )
 
-        return response.choices[0].message['content'].strip()
+        return response.choices[0].message.content.strip()
